@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VK Shop - E-Commerce Portal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #ffe1e1, #ffd7ba);
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: #ff6f61;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header .logo {
+      font-size: 1.6rem;
+      font-weight: 600;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #333;
+      background: white;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    section {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;
+      height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-text {
+      background: rgba(0,0,0,0.6);
+      padding: 40px;
+      border-radius: 15px;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      background: #ff6f61;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: white;
+      color: #ff6f61;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .card {
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      color: #333;
+      transition: 0.3s;
+    }
+
+    .card:nth-child(1) { background: linear-gradient(to right, #ff9a9e, #fad0c4); }
+    .card:nth-child(2) { background: linear-gradient(to right, #a18cd1, #fbc2eb); }
+    .card:nth-child(3) { background: linear-gradient(to right, #f6d365, #fda085); }
+    .card:nth-child(4) { background: linear-gradient(to right, #96e6a1, #d4fc79); }
+    .card:nth-child(5) { background: linear-gradient(to right, #84fab0, #8fd3f4); }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    form input {
+      width: 80%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    footer {
+      text-align: center;
+      background: #ff6f61;
+      color: white;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #ff6f61;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        background: #ff6f61;
+        padding: 10px;
+        position: absolute;
+        right: 0;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">VK Shop 🛍️</div>
+    <nav>
+      <ul>
+        <li><a href="#home" onclick="showSection('home')">Home</a></li>
+        <li><a href="#products" onclick="showSection('products')">Products</a></li>
+        <li><a href="#about" onclick="showSection('about')">About</a></li>
+        <li><a href="#contact" onclick="showSection('contact')">Contact</a></li>
+        <li><a href="#login" onclick="showSection('login')">Login</a></li>
+        <li><a href="#register" onclick="showSection('register')">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>Welcome to VK Shop</h1>
+      <p>Shop Smart. Shop Fast. Shop Stylish!</p>
+      <a href="#products" onclick="showSection('products')" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="hidden">
+    <h2 class="section-title">Our Collections</h2>
+    <div class="features">
+      <div class="card"><h3>Fashion</h3><p>Trendy outfits and accessories for every mood.</p></div>
+      <div class="card"><h3>Electronics</h3><p>Latest gadgets to keep you smart and connected.</p></div>
+      <div class="card"><h3>Home & Kitchen</h3><p>Everything you need to make your home shine.</p></div>
+      <div class="card"><h3>Beauty</h3><p>Premium products to make you glow inside out.</p></div>
+      <div class="card"><h3>Sports & Fitness</h3><p>Gear up for your health and happiness!</p></div>
+    </div>
+
+    <h2 class="section-title">Orders & Wishlist</h2>
+    <div class="features">
+      <div class="card"><h3>Your Orders</h3><p>No active orders right now.</p></div>
+      <div class="card"><h3>Your Wishlist</h3><p>Items you love will appear here ❤️</p></div>
+    </div>
+
+    <h2 class="section-title">Reviews</h2>
+    <div class="features">
+      <div class="card"><p>⭐⭐⭐⭐⭐ “Excellent service and quality!”</p></div>
+      <div class="card"><p>⭐⭐⭐⭐ “Loved the products, fast delivery.”</p></div>
+      <div class="card"><p>⭐⭐⭐⭐⭐ “VK Shop is simply the best!”</p></div>
+    </div>
+
+    <h2 class="section-title">Customer Care</h2>
+    <div class="features">
+      <div class="card"><p>Email: support@vkshop.com</p><p>Phone: +91 98765 43210</p></div>
+      <div class="card"><p>24/7 live chat available for registered customers.</p></div>
+    </div>
+
+    <h2 class="section-title">Report an Issue</h2>
+    <div class="card">
+      <form id="reportForm" onsubmit="return validateForm('reportForm')">
+        <input type="text" placeholder="Your Name" required><br>
+        <input type="email" placeholder="Email" required><br>
+        <input type="text" placeholder="Describe your issue" required><br>
+        <button type="submit" class="btn">Submit</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="hidden">
+    <h2 class="section-title">About Us</h2>
+    <p style="max-width:750px;margin:auto;font-size:1.1rem;line-height:1.8;">
+      At <strong>VK Shop</strong>, we believe shopping is not just about buying things — it's about experiencing joy, confidence, and style in one click.  
+      Our platform brings together quality, trust, and creativity to redefine how you shop online.<br><br>
+      🌟 <em>“Dream Big, Work Hard, Stay Humble.”</em> 🌟<br>
+      This is our motto — and it inspires every step we take.  
+      From handpicked collections to seamless user experience, VK Shop stands for passion and perfection.  
+      Come, explore our world and make your shopping moments memorable!  
+    </p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="hidden">
+    <h2 class="section-title">Contact Us</h2>
+    <p>Email: <strong>vidhyasuji67@gmail.com</strong></p>
+    <p>Phone: <strong>9342406867</strong></p>
+    <p>Address: 123, VK Towers, Chennai, India</p>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login" class="hidden hero" style="background:url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;height:90vh;">
+    <div class="hero-text">
+      <h1>Login</h1>
+      <form id="loginForm" onsubmit="return validateForm('loginForm')">
+        <input type="email" placeholder="Email" required><br>
+        <input type="password" placeholder="Password" required><br>
+        <button type="submit" class="btn">Login</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="register" class="hidden hero" style="background:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;height:90vh;">
+    <div class="hero-text">
+      <h1>Register</h1>
+      <form id="registerForm" onsubmit="return validateForm('registerForm')">
+        <input type="text" placeholder="Full Name" required><br>
+        <input type="email" placeholder="Email" required><br>
+        <input type="password" placeholder="Password" required><br>
+        <button type="submit" class="btn">Register</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 VK Shop | Designed by Vidhya K</p>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      window.scrollTo(0, 0);
+    }
+
+    function validateForm(formId) {
+      const form = document.getElementById(formId);
+      const inputs = form.querySelectorAll("input[required]");
+      let valid = true;
+      inputs.forEach(input => {
+        if (!input.value.trim()) {
+          input.style.border = "2px solid red";
+          valid = false;
+        } else {
+          input.style.border = "2px solid green";
+        }
+      });
+      if (!valid) {
+        alert("Please fill all required fields!");
+      } else {
+        alert("Form submitted successfully!");
+      }
+      return valid;
+    }
+  </script>
+</body>
+</html>
